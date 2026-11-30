@@ -589,16 +589,16 @@
                     <span class="inline-block px-2.5 py-0.5 rounded bg-sky-100 border border-sky-400 text-xs font-extrabold text-sky-900 mb-1">
                         2. SUKUAN &amp; KOORDINAT NEGATIF
                     </span>
-                    <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900">Empat Sukuan Cartes</h2>
+                    <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900">4 Sukuan (Lawan Jam)</h2>
                     <ul class="mt-1.5 space-y-1 text-xs sm:text-sm font-bold text-slate-800">
-                        <li>• <strong>Sukuan I</strong>: x &gt; 0, y &gt; 0 (+, +)</li>
-                        <li>• <strong>Sukuan II</strong>: x &lt; 0, y &gt; 0 (−, +)</li>
-                        <li>• <strong>Sukuan III</strong>: x &lt; 0, y &lt; 0 (−, −)</li>
-                        <li>• <strong>Sukuan IV</strong>: x &gt; 0, y &lt; 0 (+, −)</li>
+                        <li>• <strong>Sukuan I</strong>: (+, +) cth. (3, 4)</li>
+                        <li>• <strong>Sukuan II</strong>: (−, +) cth. (−2, 5)</li>
+                        <li>• <strong>Sukuan III</strong>: (−, −) cth. (−4, −3)</li>
+                        <li>• <strong>Sukuan IV</strong>: (+, −) cth. (5, −2)</li>
                     </ul>
                 </div>
                 <p class="text-xs sm:text-sm text-slate-600 font-semibold mt-1">
-                    Cari koordinat baharu `(x, y)` dengan mengemas kini x dan y mengikut arah gerakan.
+                    Cari koordinat baharu `(x, y)` dengan mengemas kini x dan y mengikut arah gerakan &amp; sukuan.
                 </p>
             </div>
 
@@ -830,7 +830,7 @@
                     • Koordinat ditulis sebagai <code>(x, y)</code> termasuk nilai negatif.
                 </p>
                 <p class="text-slate-700 font-semibold text-xs sm:text-sm">
-                    • Sukuan: <strong>Sukuan I</strong> (+,+), <strong>Sukuan II</strong> (−,+), <strong>Sukuan III</strong> (−,−), <strong>Sukuan IV</strong> (+,−).
+                    • Sukuan (Lawan Jam): <strong>Sukuan I</strong> (+,+), <strong>Sukuan II</strong> (−,+), <strong>Sukuan III</strong> (−,−), <strong>Sukuan IV</strong> (+,−).
                 </p>
             </div>
         </div>
@@ -1091,7 +1091,7 @@
                 title: "Aras 1 (7×7)",
                 radius: 3,
                 descTitle: "Aras 1 (7×7): Sekolah, Rumah Ali & Jambatan",
-                descBody: "Latihan sukuan I–IV, jarak asas dan koordinat negatif pada julat −3 hingga +3.",
+                descBody: "Latihan 4 sukuan (lawan jam), jarak asas dan koordinat negatif pada julat −3 hingga +3.",
                 landmarks: [
                     { name: "Sekolah", x: -2, y: 2, kind: "school" },
                     { name: "Rumah Ali", x: -2, y: -2, kind: "house" },
@@ -1107,9 +1107,9 @@
                         tag: "SUKUAN • KOORDINAT NEGATIF",
                         targetLabel: "Sekolah (-2, 2)",
                         prompt: "Detektif berada di Sekolah pada koordinat (-2, 2). Berada di sukuan manakah koordinat ini?",
-                        clue: "Nilai x negatif (-2) dan nilai y positif (+2).",
-                        steps: "1. Perhatikan tanda x = −2 (di kiri paksi-y).<br>2. Perhatikan tanda y = +2 (di atas paksi-x).<br>3. Kawasan kiri-atas satah Cartes ialah Sukuan II.",
-                        explain: "Koordinat (-2, 2) mempunyai x < 0 dan y > 0, maka ia berada pada Sukuan II.",
+                        clue: "Corak tanda ialah (-, +): x negatif (-2) dan y positif (+2).",
+                        steps: "1. Perhatikan tanda x = −2 (negatif, di kiri paksi-y).<br>2. Perhatikan tanda y = +2 (positif, di atas paksi-x).<br>3. Mengikut susunan lawan jam, tanda (−, +) ialah Sukuan II.",
+                        explain: "Koordinat (-2, 2) mempunyai tanda (−, +) [x < 0, y > 0], maka ia berada pada Sukuan II.",
                         ans: ["sukuanii", "ii", "2", "sukuan2"]
                     },
                     {
@@ -1127,11 +1127,11 @@
                         pos: [2, -1],
                         type: "coord",
                         tag: "KOORDINAT BAHARU • SUKUAN IV",
-                        targetLabel: "Gerak ke Sukuan IV",
-                        prompt: "Dari Rumah Ali (-2, -2), detektif bergerak 4 unit ke kanan dan 1 unit ke atas ke kawasan Sukuan IV. Apakah koordinat baharu itu?",
-                        clue: "Ke kanan menambah nilai x; ke atas menambah nilai y.",
-                        steps: "1. Tambah 4 kepada x: −2 + 4.<br>2. Tambah 1 kepada y: −2 + 1.<br>3. Semak tanda (x, y) berada dalam Sukuan IV (+, −).",
-                        explain: "Koordinat baharu ialah (2, -1) yang terletak pada Sukuan IV.",
+                        targetLabel: "Gerak ke Sukuan IV (+, -)",
+                        prompt: "Dari Rumah Ali (-2, -2), detektif bergerak 4 unit ke kanan dan 1 unit ke atas ke kawasan Sukuan IV (+, -). Apakah koordinat baharu itu?",
+                        clue: "x baharu = -2 + 4 (positif) dan y baharu = -2 + 1 (negatif).",
+                        steps: "1. Tambah 4 kepada x: −2 + 4 = +2 (positif).<br>2. Tambah 1 kepada y: −2 + 1 = −1 (negatif).<br>3. Semak koordinat (2, -1) sepadan dengan Sukuan IV (+, −).",
+                        explain: "Koordinat baharu ialah (2, -1) yang mempunyai tanda (+, −) pada Sukuan IV.",
                         ans: ["(2,-1)", "2,-1"]
                     },
                     {
@@ -1151,9 +1151,9 @@
                         tag: "SUKUAN • POS SELAMAT",
                         targetLabel: "Pos Selamat (2, 2)",
                         prompt: "Pos Selamat terletak pada koordinat (2, 2). Apakah sukuan bagi titik ini?",
-                        clue: "Kedua-dua koordinat x dan y bernilai positif.",
-                        steps: "1. Semak x = +2 (kanan paksi-y).<br>2. Semak y = +2 (atas paksi-x).<br>3. Kawasan kanan-atas ialah Sukuan I.",
-                        explain: "Titik (2, 2) mempunyai x > 0 dan y > 0, jadi ia berada pada Sukuan I.",
+                        clue: "Corak tanda ialah (+, +): x positif (+2) dan y positif (+2).",
+                        steps: "1. Semak x = +2 (positif, kanan paksi-y).<br>2. Semak y = +2 (positif, atas paksi-x).<br>3. Tanda (+, +) ialah Sukuan I.",
+                        explain: "Titik (2, 2) mempunyai tanda (+, +) [x > 0, y > 0], jadi ia berada pada Sukuan I.",
                         ans: ["sukuani", "i", "1", "sukuan1"]
                     }
                 ]
@@ -1163,7 +1163,7 @@
                 title: "Aras 2 (14×14)",
                 radius: 7,
                 descTitle: "Aras 2 (14×14): Jambatan, Hutan Pinus & Kedai",
-                descBody: "Tentukan koordinat baharu mengikut sukuan, jarak 2 tempat perpuluhan dan rupa bumi lebih luas.",
+                descBody: "Tentukan koordinat baharu mengikut sukuan (lawan jam), jarak 2 tempat perpuluhan dan rupa bumi lebih luas.",
                 landmarks: [
                     { name: "Sekolah", x: -6, y: 5, kind: "school" },
                     { name: "Sungai & Jambatan", x: -2, y: 1, kind: "bridge" },
@@ -1190,20 +1190,20 @@
                         tag: "SUKUAN • HUTAN PINUS",
                         targetLabel: "Hutan Pinus (-5, -4)",
                         prompt: "Hutan Pinus berada di koordinat (-5, -4). Pada sukuan manakah lokasi ini terletak?",
-                        clue: "Nilai x negatif dan nilai y juga negatif.",
-                        steps: "1. Semak x = −5 (di kiri paksi-y).<br>2. Semak y = −4 (di bawah paksi-x).<br>3. Kawasan kiri-bawah ialah Sukuan III.",
-                        explain: "Koordinat (-5, -4) mempunyai x < 0 dan y < 0, maka ia berada pada Sukuan III.",
+                        clue: "Corak tanda ialah (-, -): x negatif (-5) dan y negatif (-4).",
+                        steps: "1. Semak x = −5 (negatif, di kiri paksi-y).<br>2. Semak y = −4 (negatif, di bawah paksi-x).<br>3. Mengikut urutan lawan jam, tanda (−, −) ialah Sukuan III.",
+                        explain: "Koordinat (-5, -4) mempunyai tanda (−, −) [x < 0, y < 0], maka ia berada pada Sukuan III.",
                         ans: ["sukuaniii", "iii", "3", "sukuan3"]
                     },
                     {
                         pos: [4, -3],
                         type: "coord",
                         tag: "KOORDINAT BAHARU • SUKUAN IV",
-                        targetLabel: "Kedai Runcit di Sukuan IV",
-                        prompt: "Dari Hutan Pinus (-5, -4), detektif bergerak 9 unit ke kanan dan 1 unit ke atas ke Sukuan IV. Apakah koordinat baharu itu?",
-                        clue: "x baharu = -5 + 9; y baharu = -4 + 1.",
-                        steps: "1. Kira nilai x baharu: −5 + 9.<br>2. Kira nilai y baharu: −4 + 1.<br>3. Pastikan (x, y) berada dalam Sukuan IV (+, −).",
-                        explain: "Koordinat baharu ialah (4, -3) pada Sukuan IV.",
+                        targetLabel: "Kedai Runcit di Sukuan IV (+, -)",
+                        prompt: "Dari Hutan Pinus (-5, -4), detektif bergerak 9 unit ke kanan dan 1 unit ke atas ke Sukuan IV (+, -). Apakah koordinat baharu itu?",
+                        clue: "x baharu = -5 + 9 (positif) dan y baharu = -4 + 1 (negatif).",
+                        steps: "1. Kira nilai x baharu: −5 + 9 = +4 (positif).<br>2. Kira nilai y baharu: −4 + 1 = −3 (negatif).<br>3. Pastikan (4, -3) bertanda (+, −) dalam Sukuan IV.",
+                        explain: "Koordinat baharu ialah (4, -3) dengan tanda (+, −) pada Sukuan IV.",
                         ans: ["(4,-3)", "4,-3"]
                     },
                     {
@@ -1221,11 +1221,11 @@
                         pos: [6, 4],
                         type: "coord",
                         tag: "KOORDINAT BAHARU • SUKUAN I",
-                        targetLabel: "Rumah Selamat di Sukuan I",
-                        prompt: "Dari Jambatan (-2, 1), detektif bergerak 8 unit ke kanan dan 3 unit ke atas ke Sukuan I. Apakah koordinat Rumah Selamat?",
-                        clue: "x baharu = -2 + 8; y baharu = 1 + 3.",
-                        steps: "1. Tambahkan 8 kepada koordinat x semasa.<br>2. Tambahkan 3 kepada koordinat y semasa.<br>3. Semak kedua-dua nilai positif dalam Sukuan I.",
-                        explain: "Koordinat Rumah Selamat ialah (6, 4) dalam Sukuan I.",
+                        targetLabel: "Rumah Selamat di Sukuan I (+, +)",
+                        prompt: "Dari Jambatan (-2, 1), detektif bergerak 8 unit ke kanan dan 3 unit ke atas ke Sukuan I (+, +). Apakah koordinat Rumah Selamat?",
+                        clue: "x baharu = -2 + 8 (positif) dan y baharu = 1 + 3 (positif).",
+                        steps: "1. Tambahkan 8 kepada koordinat x semasa: −2 + 8 = +6.<br>2. Tambahkan 3 kepada koordinat y semasa: 1 + 3 = +4.<br>3. Semak kedua-dua nilai positif (+, +) dalam Sukuan I.",
+                        explain: "Koordinat Rumah Selamat ialah (6, 4) dengan tanda (+, +) dalam Sukuan I.",
                         ans: ["(6,4)", "6,4"]
                     }
                 ]
@@ -1235,7 +1235,7 @@
                 title: "Aras 3 (20×20)",
                 radius: 10,
                 descTitle: "Aras 3 (20×20): Hutan Gelap, Jambatan & Rumah Selamat",
-                descBody: "Cabaran penuh empat sukuan, koordinat negatif dan jarak 2 tempat perpuluhan menuju penamat.",
+                descBody: "Cabaran penuh 4 sukuan (lawan jam), koordinat negatif dan jarak 2 tempat perpuluhan menuju penamat.",
                 landmarks: [
                     { name: "Sekolah", x: -8, y: 7, kind: "school" },
                     { name: "Sungai & Jambatan", x: -2, y: 2, kind: "bridge" },
@@ -1251,9 +1251,9 @@
                         tag: "SUKUAN • KOORDINAT NEGATIF",
                         targetLabel: "Sekolah (-8, 7)",
                         prompt: "Sekolah berada pada koordinat (-8, 7). Berada di sukuan manakah titik ini?",
-                        clue: "x negatif (-8) dan y positif (+7).",
-                        steps: "1. Kenal pasti x < 0 (kiri paksi-y).<br>2. Kenal pasti y > 0 (atas paksi-x).<br>3. Tentukan sukuan yang sepadan.",
-                        explain: "Titik (-8, 7) berada pada Sukuan II.",
+                        clue: "Corak tanda ialah (-, +): x negatif (-8) dan y positif (+7).",
+                        steps: "1. Kenal pasti x = −8 < 0 (negatif, kiri paksi-y).<br>2. Kenal pasti y = +7 > 0 (positif, atas paksi-x).<br>3. Tanda (−, +) ialah Sukuan II.",
+                        explain: "Titik (-8, 7) mempunyai tanda (−, +) [x < 0, y > 0], jadi ia berada pada Sukuan II.",
                         ans: ["sukuanii", "ii", "2", "sukuan2"]
                     },
                     {
@@ -1271,11 +1271,11 @@
                         pos: [5, -6],
                         type: "coord",
                         tag: "KOORDINAT BAHARU • SUKUAN IV",
-                        targetLabel: "Kedai Runcit di Sukuan IV",
-                        prompt: "Dari Hutan Gelap (-7, -6), detektif bergerak 12 unit ke kanan dan 0 unit mencancang ke Sukuan IV. Apakah koordinat baharu itu?",
-                        clue: "x baharu = -7 + 12; y baharu = -6.",
-                        steps: "1. Kira −7 + 12 untuk nilai x baharu.<br>2. Kekalkan nilai y = −6.<br>3. Semak titik berada pada Sukuan IV (+, −).",
-                        explain: "Koordinat baharu ialah (5, -6) pada Sukuan IV.",
+                        targetLabel: "Kedai Runcit di Sukuan IV (+, -)",
+                        prompt: "Dari Hutan Gelap (-7, -6), detektif bergerak 12 unit ke kanan dan 0 unit mencancang ke Sukuan IV (+, -). Apakah koordinat baharu itu?",
+                        clue: "x baharu = -7 + 12 (positif) dan y baharu = -6 (negatif).",
+                        steps: "1. Kira −7 + 12 = +5 untuk nilai x baharu (positif).<br>2. Kekalkan nilai y = −6 (negatif).<br>3. Semak titik (5, -6) mempunyai tanda (+, −) pada Sukuan IV.",
+                        explain: "Koordinat baharu ialah (5, -6) dengan tanda (+, −) pada Sukuan IV.",
                         ans: ["(5,-6)", "5,-6"]
                     },
                     {
