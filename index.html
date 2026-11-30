@@ -358,6 +358,9 @@
                 <button type="button" id="btn-s1-howto" class="btn-tactical btn-slate px-3 py-1.5 text-xs sm:text-sm">
                     📖 Cara Bermain
                 </button>
+                <button type="button" id="btn-s1-booklet" class="btn-tactical btn-amber px-3 py-1.5 text-xs sm:text-sm">
+                    📰 Poster Booklet
+                </button>
                 <button type="button" id="btn-s1-audio" class="btn-tactical btn-cyan px-3 py-1.5 text-xs sm:text-sm">
                     🔊 BGM + SFX: ON
                 </button>
@@ -508,6 +511,9 @@
             <div class="flex items-center gap-2 shrink-0">
                 <button type="button" id="btn-s2-howto" class="btn-tactical btn-slate px-3 py-1.5 text-xs sm:text-sm">
                     📖 Cara Bermain
+                </button>
+                <button type="button" id="btn-s2-booklet" class="btn-tactical btn-amber px-3 py-1.5 text-xs sm:text-sm">
+                    📰 Poster Booklet
                 </button>
                 <button type="button" id="btn-s2-audio" class="btn-tactical btn-cyan px-3 py-1.5 text-xs sm:text-sm">
                     🔊 BGM + SFX: ON
@@ -760,6 +766,7 @@
                     <div class="text-xs sm:text-base font-extrabold text-sky-300 mt-1.5">SP 7.1 &amp; Sukuan</div>
                 </div>
             </div>
+            <p id="summary-sheet-status" class="text-xs sm:text-sm font-bold text-emerald-300"></p>
 
             <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
                 <button type="button" id="btn-replay-same" class="btn-tactical btn-amber flex-1 py-2.5 text-sm sm:text-base">
@@ -801,6 +808,149 @@
                 <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-300">
                     <div class="text-lg mb-0.5">2️⃣</div>
                     <strong>Salah Kali Kedua+:</strong> Modal menunjukkan <em>cara penyelesaian + jawapan penuh</em> supaya anda dapat terus maju.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 1B: POSTER / BOOKLET PANDUAN CARA BERMAIN (GAYA BROSUR LIPAT)
+         ===================================================================== -->
+    <div id="modal-booklet" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="booklet-title">
+        <div class="modal-card max-w-4xl bg-slate-950 text-slate-100 border-sky-400/60">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[11px] font-extrabold uppercase">
+                        Poster &amp; Booklet Panduan • Bab 7 (SP 7.1)
+                    </span>
+                    <h2 id="booklet-title" class="font-display text-lg sm:text-2xl font-bold text-white mt-0.5">
+                        Escape Room : Misi Menyelamatkan Diri
+                    </h2>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button type="button" id="booklet-tab-poster" class="btn-tactical btn-amber px-2.5 py-1 text-xs">
+                        Poster Penuh
+                    </button>
+                    <button type="button" id="booklet-tab-fold1" class="btn-tactical btn-slate px-2.5 py-1 text-xs">
+                        Hlm 1: Misi &amp; Satah
+                    </button>
+                    <button type="button" id="booklet-tab-fold2" class="btn-tactical btn-slate px-2.5 py-1 text-xs">
+                        Hlm 2: Sukuan &amp; Jarak
+                    </button>
+                    <button type="button" id="btn-close-booklet" class="btn-tactical btn-rose px-2.5 py-1 text-xs">
+                        ✕ Tutup
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel Poster 3-Panel Gaya Brosur/Booklet -->
+            <div id="booklet-panel-poster" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 mt-3 text-xs sm:text-sm">
+                <div class="rounded-xl bg-gradient-to-b from-slate-900 to-slate-900/80 border-2 border-amber-400/50 p-3 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-amber-300 font-extrabold text-xs mb-1">
+                            <span>PANEL 01 • PERSIAPAN</span>
+                            <span>🕵️‍♂️</span>
+                        </div>
+                        <h3 class="font-display text-base sm:text-lg font-bold text-white mb-1.5">
+                            Daftar &amp; Pilih Satah
+                        </h3>
+                        <ul class="space-y-1.5 text-slate-200 font-semibold leading-snug">
+                            <li><strong>1. Nama &amp; Kelas:</strong> Isi identiti murid pada Skrin 1 lalu tekan <em>Mula Misi</em>.</li>
+                            <li><strong>2. Pilih Aras:</strong> Tinjau peta <strong>7×7</strong>, <strong>14×14</strong> atau <strong>20×20</strong> pada Skrin 2.</li>
+                            <li><strong>3. Kawalan Peta:</strong> Seret kanvas atau guna <em>Depan, Belakang, Kiri, Kanan, Pusat</em> / WASD.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800 text-[11px] font-extrabold text-sky-300">
+                        Kabus terbuka apabila jawapan disahkan!
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-gradient-to-b from-slate-900 to-slate-900/80 border-2 border-sky-400/50 p-3 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-sky-300 font-extrabold text-xs mb-1">
+                            <span>PANEL 02 • KEMAHIRAN BAB 7</span>
+                            <span>🧭</span>
+                        </div>
+                        <h3 class="font-display text-base sm:text-lg font-bold text-white mb-1.5">
+                            4 Sukuan &amp; Jarak SP 7.1
+                        </h3>
+                        <div class="p-2 rounded-lg bg-slate-950 border border-amber-400/40 text-amber-300 font-extrabold text-center text-xs sm:text-sm mb-1.5">
+                            d = √[(x₂ − x₁)² + (y₂ − y₁)²]
+                        </div>
+                        <ul class="space-y-1 text-slate-200 font-semibold text-xs leading-snug">
+                            <li>• <strong>Sukuan I</strong> (+,+) • <strong>Sukuan II</strong> (−,+)</li>
+                            <li>• <strong>Sukuan III</strong> (−,−) • <strong>Sukuan IV</strong> (+,−)</li>
+                            <li>• <strong>Jarak:</strong> Tulis <strong>2 tempat perpuluhan</strong> (cth: <code>2.83</code>).</li>
+                        </ul>
+                    </div>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800 text-[11px] font-extrabold text-amber-300">
+                        Koordinat baharu (x, y) termasuk nilai negatif.
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-gradient-to-b from-slate-900 to-slate-900/80 border-2 border-emerald-400/50 p-3 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-emerald-300 font-extrabold text-xs mb-1">
+                            <span>PANEL 03 • STRATEGI MENANG</span>
+                            <span>🏆</span>
+                        </div>
+                        <h3 class="font-display text-base sm:text-lg font-bold text-white mb-1.5">
+                            Bantuan 2 Tahap &amp; Audio
+                        </h3>
+                        <ul class="space-y-1.5 text-slate-200 font-semibold leading-snug">
+                            <li><strong>Salah Kali ke-1:</strong> Keluar <em>cara penyelesaian sahaja</em> supaya anda cuba fikir dahulu.</li>
+                            <li><strong>Salah Kali ke-2+:</strong> Keluar <em>cara penyelesaian + jawapan penuh</em> untuk membantu anda maju.</li>
+                            <li><strong>BGM + SFX:</strong> Kawal muzik latar &amp; kesan bunyi bila-bila masa.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800 text-[11px] font-extrabold text-emerald-300">
+                        Tamatkan 3 aras untuk capai Rumah Selamat!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Helaian Booklet 1: Misi & Kawalan Satah -->
+            <div id="booklet-panel-fold1" class="hidden grid-cols-1 sm:grid-cols-2 gap-3 mt-3 text-xs sm:text-sm">
+                <div class="rounded-xl bg-slate-900 border border-slate-700 p-3.5 space-y-2">
+                    <div class="text-amber-300 font-extrabold text-xs uppercase">Booklet • Bahagian A</div>
+                    <h3 class="font-display text-lg font-bold text-white">Aliran 5 Skrin Misi</h3>
+                    <p class="text-slate-200 font-semibold leading-relaxed">
+                        1. Daftar <strong>Nama &amp; Kelas</strong> di Halaman Utama.<br>
+                        2. Pilih &amp; tinjau satah <strong>7×7</strong>, <strong>14×14</strong>, atau <strong>20×20</strong>.<br>
+                        3. Semak formula &amp; langkah penyelesaian SP 7.1.<br>
+                        4. Jawab soalan sambil menggerakkan pandangan peta.<br>
+                        5. Capai rumusan skor akhir di Skrin 5.
+                    </p>
+                </div>
+                <div class="rounded-xl bg-slate-900 border border-slate-700 p-3.5 space-y-2">
+                    <div class="text-sky-300 font-extrabold text-xs uppercase">Booklet • Bahagian B</div>
+                    <h3 class="font-display text-lg font-bold text-white">Objek Realistik &amp; Kabus</h3>
+                    <p class="text-slate-200 font-semibold leading-relaxed">
+                        Peta memaparkan sekolah, rumah, sungai &amp; jambatan, kedai runcit, pokok hutan dan tanda amaran anjing liar di atas grid Cartes samar yang dilindungi kabus misteri sehingga lokasi disahkan.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Helaian Booklet 2: 4 Sukuan & Formula Jarak -->
+            <div id="booklet-panel-fold2" class="hidden grid-cols-1 sm:grid-cols-2 gap-3 mt-3 text-xs sm:text-sm">
+                <div class="rounded-xl bg-slate-900 border border-slate-700 p-3.5 space-y-2">
+                    <div class="text-emerald-300 font-extrabold text-xs uppercase">Booklet • Bahagian C</div>
+                    <h3 class="font-display text-lg font-bold text-white">Peta 4 Sukuan (Lawan Jam)</h3>
+                    <div class="grid grid-cols-2 gap-2 font-extrabold text-xs">
+                        <div class="p-2 rounded bg-slate-950 border border-sky-500/40 text-sky-200">Sukuan II (−, +)<br><span class="text-slate-400 font-semibold">Kiri atas • cth (-2, 5)</span></div>
+                        <div class="p-2 rounded bg-slate-950 border border-emerald-500/40 text-emerald-200">Sukuan I (+, +)<br><span class="text-slate-400 font-semibold">Kanan atas • cth (3, 4)</span></div>
+                        <div class="p-2 rounded bg-slate-950 border border-amber-500/40 text-amber-200">Sukuan III (−, −)<br><span class="text-slate-400 font-semibold">Kiri bawah • cth (-4, -3)</span></div>
+                        <div class="p-2 rounded bg-slate-950 border border-rose-500/40 text-rose-200">Sukuan IV (+, −)<br><span class="text-slate-400 font-semibold">Kanan bawah • cth (5, -2)</span></div>
+                    </div>
+                </div>
+                <div class="rounded-xl bg-slate-900 border border-slate-700 p-3.5 space-y-2">
+                    <div class="text-amber-300 font-extrabold text-xs uppercase">Booklet • Bahagian D</div>
+                    <h3 class="font-display text-lg font-bold text-white">Tips Jawapan Tepat</h3>
+                    <p class="text-slate-200 font-semibold leading-relaxed">
+                        • Jarak perpuluhan: bundarkan tepat kepada <strong>2 tempat perpuluhan</strong> (contoh: <code>7.81</code>).<br>
+                        • Koordinat baharu: tulis sebagai <code>(x, y)</code> dengan tanda negatif jika berkaitan.<br>
+                        • Sukuan: boleh tulis <code>Sukuan II</code> atau <code>II</code>.
+                    </p>
                 </div>
             </div>
         </div>
@@ -1307,6 +1457,8 @@
         /* =====================================================================
            3. KEADAAN PERMAINAN (STATE)
            ===================================================================== */
+        const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyeJGMfpfo659lNQ1pY9mpaoIc4pEUp69AmTIr0Opnp--B0RRAutG5B3jSi1mXtGxo_3A/exec";
+
         const state = {
             studentName: "",
             studentClass: "",
@@ -1326,6 +1478,47 @@
             selectedDir: "Depan",
             dragState: { active: false, lastX: 0, lastY: 0, moved: false }
         };
+
+        function getTotalWrongCount() {
+            return Object.values(state.wrongCountMap || {}).reduce((sum, n) => sum + Number(n || 0), 0);
+        }
+
+        function sendProgressToGoogleSheet(statusLabel = "Tamat Misi", stageOverride = null) {
+            const statusEl = document.getElementById("summary-sheet-status");
+            if (!GOOGLE_SHEET_WEBAPP_URL || !GOOGLE_SHEET_WEBAPP_URL.startsWith("https://script.google.com/")) {
+                if (statusEl) statusEl.textContent = "Pautan Google Sheets belum dikonfigurasikan.";
+                return;
+            }
+
+            const payload = {
+                studentName: state.studentName || "Detektif Muda",
+                studentClass: state.studentClass || "Tingkatan 2",
+                stage: stageOverride || (currentStage() ? currentStage().title : "Aras 3 (20×20)"),
+                score: Number(state.score || 0),
+                totalAttempts: Number(state.totalAttempts || 0),
+                wrongAttempts: Number(getTotalWrongCount() || 0),
+                status: statusLabel
+            };
+
+            try {
+                fetch(GOOGLE_SHEET_WEBAPP_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                })
+                    .then(() => {
+                        if (statusEl) {
+                            statusEl.textContent = "✓ Rekod pencapaian murid telah dihantar ke Google Sheets guru.";
+                        }
+                    })
+                    .catch(() => {
+                        if (statusEl) {
+                            statusEl.textContent = "Rekod dijadualkan dihantar (semak sambungan internet jika perlu).";
+                        }
+                    });
+            } catch (_) {}
+        }
 
         /* =====================================================================
            4. FUNGSI BANTUAN SKRIN, MODAL & PENGESAHAN JAWAPAN
@@ -1904,6 +2097,7 @@
                 loadQuestionUI();
             } else if (state.stageIdx + 1 < STAGES.length) {
                 SoundSystem.sfxStageClear();
+                sendProgressToGoogleSheet(`Selesai ${st.title}`, st.title);
                 state.stageIdx++;
                 state.previewStageIdx = state.stageIdx;
                 state.qIdx = 0;
@@ -1921,6 +2115,9 @@
                     ? `Kelas: ${state.studentClass}`
                     : "Unit Siasatan Koordinat Tingkatan 2";
                 document.getElementById("summary-score").textContent = String(state.score);
+                const sheetStatus = document.getElementById("summary-sheet-status");
+                if (sheetStatus) sheetStatus.textContent = "Menghantar rekod pencapaian ke Google Sheets...";
+                sendProgressToGoogleSheet("Tamat Keseluruhan Misi", "Aras 3 (20×20)");
                 goToScreen(5);
             }
         }
@@ -2025,10 +2222,51 @@
                 closeModal("modal-howto");
             });
 
-            document.getElementById("btn-hud-formula")?.addEventListener("click", () => {
-                SoundSystem.init();
+            function switchBookletTab(tabName) {
+                const panels = {
+                    poster: document.getElementById("booklet-panel-poster"),
+                    fold1: document.getElementById("booklet-panel-fold1"),
+                    fold2: document.getElementById("booklet-panel-fold2")
+                };
+                const btns = {
+                    poster: document.getElementById("booklet-tab-poster"),
+                    fold1: document.getElementById("booklet-tab-fold1"),
+                    fold2: document.getElementById("booklet-tab-fold2")
+                };
+                Object.keys(panels).forEach((k) => {
+                    const isActive = k === tabName;
+                    panels[k]?.classList.toggle("hidden", !isActive);
+                    panels[k]?.classList.toggle("grid", isActive);
+                    if (btns[k]) {
+                        btns[k].classList.toggle("btn-amber", isActive);
+                        btns[k].classList.toggle("btn-slate", !isActive);
+                    }
+                });
+            }
+
+            ["btn-s1-booklet", "btn-s2-booklet"].forEach((id) => {
+                document.getElementById(id)?.addEventListener("click", () => {
+                    SoundSystem.init();
+                    SoundSystem.sfxClick(740);
+                    switchBookletTab("poster");
+                    openModal("modal-booklet");
+                });
+            });
+            document.getElementById("booklet-tab-poster")?.addEventListener("click", () => {
+                SoundSystem.sfxClick(680);
+                switchBookletTab("poster");
+            });
+            document.getElementById("booklet-tab-fold1")?.addEventListener("click", () => {
                 SoundSystem.sfxClick(700);
-                openModal("modal-formula");
+                switchBookletTab("fold1");
+            });
+            document.getElementById("booklet-tab-fold2")?.addEventListener("click", () => {
+                SoundSystem.sfxClick(720);
+                switchBookletTab("fold2");
+            });
+            document.getElementById("btn-close-booklet")?.addEventListener("click", () => {
+                SoundSystem.sfxClick(560);
+                closeModal("modal-booklet");
             });
             document.getElementById("btn-close-formula")?.addEventListener("click", () => {
                 SoundSystem.sfxClick(560);
