@@ -1455,9 +1455,17 @@
         ];
 
         /* =====================================================================
-           3. KEADAAN PERMAINAN (STATE)
+           3. KEADAAN PERMAINAN (STATE) & PENGHANTARAN GOOGLE SHEETS BOLEH SUAI
            ===================================================================== */
         const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyeJGMfpfo659lNQ1pY9mpaoIc4pEUp69AmTIr0Opnp--B0RRAutG5B3jSi1mXtGxo_3A/exec";
+
+        // Konfigurasi medan yang dihantar ke Google Sheets — boleh diubah suai ikut keperluan penilaian guru
+        const SHEET_TRACKING_CONFIG = {
+            includeStudentIdentity: true,   // nama murid & kelas
+            includeScoreAndAccuracy: true,   // skor, jumlah cubaan, salah & kadar ketepatan (%)
+            includeHintsUsed: true,         // bilangan petunjuk ditekan
+            includeDurationSeconds: true    // tempoh sesi dalam saat
+        };
 
         const state = {
             studentName: "",
@@ -1467,6 +1475,8 @@
             qIdx: 0,
             score: 0,
             totalAttempts: 0,
+            hintsUsedCount: 0,
+            sessionStartTime: null,
             wrongCountMap: {},
             revealedSet: new Set(["0,0"]),
             pathTrail: [[0, 0]],
@@ -1483,6 +1493,18 @@
             return Object.values(state.wrongCountMap || {}).reduce((sum, n) => sum + Number(n || 0), 0);
         }
 
+        function getAccuracyPercent() {
+            const attempts = Number(state.totalAttempts || 0);
+            if (attempts <= 0) return 0;
+            const correctEst = Math.max(0, attempts - getTotalWrongCount());
+            return Math.round((correctEst / attempts) * 100);
+        }
+
+        function getElapsedSeconds() {
+            if (!state.sessionStartTime) return 0;
+            return Math.max(1, Math.round((Date.now() - state.sessionStartTime) / 1000));
+        }
+
         function sendProgressToGoogleSheet(statusLabel = "Tamat Misi", stageOverride = null) {
             const statusEl = document.getElementById("summary-sheet-status");
             if (!GOOGLE_SHEET_WEBAPP_URL || !GOOGLE_SHEET_WEBAPP_URL.startsWith("https://script.google.com/")) {
@@ -1491,14 +1513,29 @@
             }
 
             const payload = {
-                studentName: state.studentName || "Detektif Muda",
-                studentClass: state.studentClass || "Tingkatan 2",
                 stage: stageOverride || (currentStage() ? currentStage().title : "Aras 3 (20×20)"),
-                score: Number(state.score || 0),
-                totalAttempts: Number(state.totalAttempts || 0),
-                wrongAttempts: Number(getTotalWrongCount() || 0),
                 status: statusLabel
             };
+
+            if (SHEET_TRACKING_CONFIG.includeStudentIdentity) {
+                payload.studentName = state.studentName || "Detektif Muda";
+                payload.studentClass = state.studentClass || "Tingkatan 2";
+            }
+
+            if (SHEET_TRACKING_CONFIG.includeScoreAndAccuracy) {
+                payload.score = Number(state.score || 0);
+                payload.totalAttempts = Number(state.totalAttempts || 0);
+                payload.wrongAttempts = Number(getTotalWrongCount() || 0);
+                payload.accuracyPercent = getAccuracyPercent();
+            }
+
+            if (SHEET_TRACKING_CONFIG.includeHintsUsed) {
+                payload.hintsUsed = Number(state.hintsUsedCount || 0);
+            }
+
+            if (SHEET_TRACKING_CONFIG.includeDurationSeconds) {
+                payload.durationSeconds = getElapsedSeconds();
+            }
 
             try {
                 fetch(GOOGLE_SHEET_WEBAPP_URL, {
@@ -1645,7 +1682,6 @@
             ctx.fillRect(0, 0, width, height);
 
             const rLim = stageObj.radius;
-            // Bingkai pandangan dinamik supaya grid 7x7, 14x14, dan 20x20 sentiasa besar & jelas
             const viewHalfSpan = rLim <= 3 ? rLim : rLim <= 7 ? 5.2 : 6.8;
             const spanUnits = viewHalfSpan * 2;
             const pad = Math.max(20, Math.min(34, Math.min(width, height) * 0.06));
@@ -1712,7 +1748,7 @@
             ctx.stroke();
             ctx.restore();
 
-            // Pokok hutan berlapis (batang coklat + silara daun berlapis)
+            // Pokok hutan berlapis
             const treeCoords = [
                 [-rLim * 0.65, rLim * 0.25],
                 [rLim * 0.55, rLim * 0.65],
@@ -2276,6 +2312,7 @@
             document.getElementById("btn-hud-hint")?.addEventListener("click", () => {
                 SoundSystem.init();
                 SoundSystem.sfxClick(740);
+                state.hintsUsedCount++;
                 const box = document.getElementById("q-clue-box");
                 box.textContent = `💡 Petunjuk: ${currentQuestion().clue}`;
                 box.classList.remove("hidden");
@@ -2330,6 +2367,8 @@
                 SoundSystem.sfxClick(860);
                 state.score = 0;
                 state.totalAttempts = 0;
+                state.hintsUsedCount = 0;
+                state.sessionStartTime = Date.now();
                 state.wrongCountMap = {};
                 startMissionFromStage(state.previewStageIdx || 0);
             });
@@ -2374,6 +2413,8 @@
                 SoundSystem.sfxClick(800);
                 state.score = 0;
                 state.totalAttempts = 0;
+                state.hintsUsedCount = 0;
+                state.sessionStartTime = Date.now();
                 state.wrongCountMap = {};
                 startMissionFromStage(0);
             });
